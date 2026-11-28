@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8001:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./snapbounty.db
+      - CORS_ORIGINS=http://localhost:5173
+      - CHAIN_ID=43113
+    volumes:
+      - backend-data:/app
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_API_URL=http://localhost:8001
+volumes:
+  backend-data:

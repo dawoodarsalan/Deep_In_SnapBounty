@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node.js
+node_modules/
+dist/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Blockchain
+artifacts/
+cache/
+typechain-types/
+
+# Database and uploads
+*.db
+*.sqlite3
+uploads/
+
+# AI models
+*.pt
+*.pth
+
+# Logs
+*.log

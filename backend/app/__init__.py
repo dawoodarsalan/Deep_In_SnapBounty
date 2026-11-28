@@ -1,0 +1,1 @@
+"""SnapBounty backend package."""

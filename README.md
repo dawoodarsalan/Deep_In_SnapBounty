@@ -61,3 +61,9 @@ docker compose up --build
 
 Frontend: http://localhost:5173  
 API: http://localhost:8001/docs
+
+## Vercel multi-service deployment
+
+The root `vercel.json` configures `backend` (FastAPI) and `frontend` (Vite) as services. `/api/*` is publicly routed to FastAPI; all other paths are routed to the Vite frontend. The browser uses same-origin API paths, so no Vercel service binding is needed; bindings are for server-side service-to-service calls.
+
+Import this repository into Vercel and deploy it as a multi-service project. Configure the backend environment variables from `.env.example` in Vercel. Do not configure `VITE_API_URL`; the frontend calls `/api` on the shared project domain. Persistent storage is required for durable submission/auth records; Vercel function filesystem storage is ephemeral, so configure an external database before production use.

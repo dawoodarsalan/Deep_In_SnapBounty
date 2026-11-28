@@ -25,7 +25,7 @@ type Challenge = {
   status: string;
 };
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8001";
+const API = "";
 
 const categoryImages: Record<string, string> = {
   bottle: "linear-gradient(135deg, #193b50, #101827)",
